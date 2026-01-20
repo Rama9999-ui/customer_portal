@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Frontend - React/Vite
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=http://localhost:5001
+    depends_on:
+      - server
+    networks:
+      - customer-portal-network
+
+  # Backend - FastAPI
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      - ENVIRONMENT=production
+    networks:
+      - customer-portal-network
+
+networks:
+  customer-portal-network:
+    driver: bridge
